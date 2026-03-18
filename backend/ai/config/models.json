@@ -1,0 +1,327 @@
+{
+  "models": {
+    "documentAnalysis": {
+      "name": "Document Analysis Model",
+      "version": "1.0.0",
+      "type": "classification",
+      "algorithm": "ensemble",
+      "description": "Extracts and analyzes information from uploaded documents",
+      "configuration": {
+        "confidence_thresholds": {
+          "high": 0.9,
+          "medium": 0.7,
+          "low": 0.5
+        },
+        "supported_formats": ["PDF", "JPG", "PNG", "DOC", "DOCX"],
+        "max_file_size": 10485760,
+        "extraction_patterns": {
+          "identity": ["name", "date_of_birth", "id_number", "address"],
+          "financial": ["income", "employer", "position", "employment_duration"],
+          "banking": ["account_number", "bank_name", "balance"]
+        },
+        "ocr_settings": {
+          "engine": "tesseract",
+          "languages": ["eng"],
+          "confidence_threshold": 0.8
+        }
+      },
+      "performance": {
+        "accuracy": 0.92,
+        "precision": 0.89,
+        "recall": 0.94,
+        "f1_score": 0.91,
+        "processing_time": 2.5
+      },
+      "training": {
+        "dataset_size": 50000,
+        "last_trained": "2024-03-01",
+        "training_frequency": "monthly",
+        "validation_split": 0.2
+      }
+    },
+    "riskAssessment": {
+      "name": "Risk Assessment Model",
+      "version": "2.1.0",
+      "type": "regression",
+      "algorithm": "gradient_boosting",
+      "description": "Evaluates risk associated with loan applications",
+      "configuration": {
+        "risk_factors": {
+          "credit": 0.35,
+          "income": 0.25,
+          "employment": 0.20,
+          "debt": 0.15,
+          "market": 0.05
+        },
+        "risk_thresholds": {
+          "low": 30,
+          "medium": 70,
+          "high": 100
+        },
+        "feature_weights": {
+          "credit_score": 0.35,
+          "debt_to_income": 0.25,
+          "employment_duration": 0.20,
+          "income_level": 0.15,
+          "payment_history": 0.05
+        },
+        "scoring_ranges": {
+          "excellent": { "min": 750, "max": 850 },
+          "good": { "min": 700, "max": 749 },
+          "fair": { "min": 650, "max": 699 },
+          "poor": { "min": 600, "max": 649 },
+          "very_poor": { "min": 300, "max": 599 }
+        }
+      },
+      "performance": {
+        "accuracy": 0.89,
+        "auc_score": 0.87,
+        "precision": 0.85,
+        "recall": 0.88,
+        "f1_score": 0.86,
+        "processing_time": 1.8
+      },
+      "training": {
+        "dataset_size": 100000,
+        "last_trained": "2024-02-15",
+        "training_frequency": "bi-weekly",
+        "validation_split": 0.25
+      }
+    },
+    "creditScoring": {
+      "name": "Credit Scoring Model",
+      "version": "3.2.0",
+      "type": "regression",
+      "algorithm": "neural_network",
+      "description": "Generates comprehensive credit scores using multiple data sources",
+      "configuration": {
+        "scoring_factors": {
+          "payment_history": 0.35,
+          "credit_utilization": 0.30,
+          "credit_history_length": 0.15,
+          "credit_mix": 0.10,
+          "new_credit": 0.05,
+          "alternative_data": 0.05
+        },
+        "score_ranges": {
+          "excellent": { "min": 750, "max": 850, "rating": "A" },
+          "good": { "min": 700, "max": 749, "rating": "B" },
+          "fair": { "min": 650, "max": 699, "rating": "C" },
+          "poor": { "min": 600, "max": 649, "rating": "D" },
+          "very_poor": { "min": 300, "max": 599, "rating": "F" }
+        },
+        "alternative_data_sources": {
+          "employment": { "weight": 0.4 },
+          "education": { "weight": 0.2 },
+          "banking": { "weight": 0.3 },
+          "digital": { "weight": 0.1 }
+        },
+        "neural_network": {
+          "layers": [64, 32, 16, 8, 1],
+          "activation": "relu",
+          "optimizer": "adam",
+          "learning_rate": 0.001,
+          "dropout_rate": 0.2
+        }
+      },
+      "performance": {
+        "accuracy": 0.94,
+        "mae": 15.2,
+        "rmse": 22.8,
+        "r2_score": 0.91,
+        "processing_time": 0.8
+      },
+      "training": {
+        "dataset_size": 200000,
+        "last_trained": "2024-03-10",
+        "training_frequency": "weekly",
+        "validation_split": 0.2
+      }
+    },
+    "explainableAI": {
+      "name": "Explainable AI Model",
+      "version": "1.5.0",
+      "type": "explanation",
+      "algorithm": "hybrid",
+      "description": "Provides transparent explanations for AI decisions",
+      "configuration": {
+        "explanation_techniques": {
+          "shap": "SHapley Additive exPlanations",
+          "lime": "Local Interpretable Model-agnostic Explanations",
+          "counterfactual": "Counterfactual Explanations",
+          "feature_importance": "Global Feature Importance",
+          "decision_trees": "Decision Tree Visualization",
+          "attention_weights": "Attention Mechanism Weights"
+        },
+        "shap": {
+          "type": "tree_shap",
+          "model": "gradient_boosting",
+          "supported_models": ["risk_assessment", "credit_scoring"],
+          "accuracy": 0.92
+        },
+        "lime": {
+          "type": "tabular",
+          "kernel": "exponential",
+          "supported_models": ["all"],
+          "accuracy": 0.88
+        },
+        "counterfactual": {
+          "algorithm": "genetic_algorithm",
+          "constraints": ["realistic", "minimal_change"],
+          "max_counterfactuals": 5
+        },
+        "visualization": {
+          "decision_tree": { "max_depth": 5 },
+          "feature_importance": { "top_k": 10 },
+          "partial_dependence": { "grid_size": 50 }
+        }
+      },
+      "performance": {
+        "accuracy": 0.90,
+        "fidelity": 0.87,
+        "interpretability": 0.95,
+        "processing_time": 3.2
+      },
+      "training": {
+        "dataset_size": 50000,
+        "last_trained": "2024-02-28",
+        "training_frequency": "monthly",
+        "validation_split": 0.15
+      }
+    },
+    "creditIntelligence": {
+      "name": "Credit Intelligence Model",
+      "version": "2.0.0",
+      "type": "analytics",
+      "algorithm": "ensemble",
+      "description": "Provides strategic credit intelligence and market insights",
+      "configuration": {
+        "intelligence_categories": {
+          "market": "Market Intelligence",
+          "portfolio": "Portfolio Optimization",
+          "risk": "Risk Intelligence",
+          "opportunity": "Opportunity Analysis",
+          "predictive": "Predictive Analytics",
+          "competitive": "Competitive Intelligence"
+        },
+        "predictive_models": {
+          "default_prediction": {
+            "algorithm": "random_forest",
+            "accuracy": 0.89,
+            "features": ["credit_score", "dti", "employment_duration", "income_level"],
+            "timeframe": "24_months"
+          },
+          "market_trend_prediction": {
+            "algorithm": "lstm",
+            "accuracy": 0.82,
+            "features": ["economic_indicators", "market_sentiment", "historical_data"],
+            "timeframe": "12_months"
+          },
+          "opportunity_detection": {
+            "algorithm": "clustering",
+            "accuracy": 0.76,
+            "features": ["customer_profile", "market_gaps", "competitive_landscape"],
+            "timeframe": "6_months"
+          }
+        },
+        "market_data": {
+          "update_frequency": "daily",
+          "sources": ["federal_reserve", "bureau_of_labor_statistics", "credit_bureaus"],
+          "retention_period": "5_years"
+        },
+        "benchmarks": {
+          "industries": ["technology", "healthcare", "finance", "retail", "manufacturing"],
+          "metrics": ["credit_scores", "default_rates", "approval_rates", "profitability"],
+          "update_frequency": "monthly"
+        }
+      },
+      "performance": {
+        "accuracy": 0.87,
+        "prediction_accuracy": 0.82,
+        "insight_quality": 0.85,
+        "processing_time": 4.5
+      },
+      "training": {
+        "dataset_size": 150000,
+        "last_trained": "2024-03-05",
+        "training_frequency": "weekly",
+        "validation_split": 0.2
+      }
+    }
+  },
+  "global_settings": {
+    "model_registry": {
+      "endpoint": "/api/models/registry",
+      "health_check_interval": 300,
+      "auto_reload": true,
+      "version_control": "enabled"
+    },
+    "performance_monitoring": {
+      "metrics_collection": true,
+      "alert_thresholds": {
+        "accuracy": 0.8,
+        "processing_time": 5.0,
+        "error_rate": 0.05
+      },
+      "dashboard": "enabled"
+    },
+    "data_pipeline": {
+      "batch_size": 1000,
+      "parallel_processing": true,
+      "cache_ttl": 3600,
+      "retry_attempts": 3
+    },
+    "security": {
+      "encryption": "aes-256",
+      "access_control": "rbac",
+      "audit_logging": true,
+      "data_retention": "7_years"
+    },
+    "compliance": {
+      "fair_lending": true,
+      "model_validation": "required",
+      "documentation": "automatic",
+      "regulatory_reporting": "enabled"
+    }
+  },
+  "deployment": {
+    "environment": "production",
+    "scaling": {
+      "auto_scaling": true,
+      "min_instances": 2,
+      "max_instances": 10,
+      "target_cpu_utilization": 70
+    },
+    "load_balancing": {
+      "algorithm": "round_robin",
+      "health_checks": true,
+      "session_affinity": false
+    },
+    "monitoring": {
+      "prometheus": true,
+      "grafana": true,
+      "alertmanager": true,
+      "log_aggregation": true
+    }
+  },
+  "api": {
+    "version": "v1",
+    "base_path": "/api/ai",
+    "endpoints": {
+      "process": "/process",
+      "analyze": "/analyze",
+      "explain": "/explain",
+      "predict": "/predict",
+      "insights": "/insights"
+    },
+    "rate_limiting": {
+      "requests_per_minute": 100,
+      "burst_size": 20
+    },
+    "authentication": {
+      "required": true,
+      "method": "jwt",
+      "token_expiry": 3600
+    }
+  }
+}

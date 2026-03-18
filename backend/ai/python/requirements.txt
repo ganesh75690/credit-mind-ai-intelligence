@@ -1,0 +1,64 @@
+# Core Machine Learning Libraries
+numpy==1.24.3
+pandas==2.0.3
+scikit-learn==1.3.0
+scipy==1.11.1
+
+# Deep Learning Frameworks
+tensorflow==2.13.0
+torch==2.0.1
+torchvision==0.15.2
+
+# Computer Vision and OCR
+opencv-python==4.8.0.76
+Pillow==10.0.0
+pytesseract==0.3.10
+easyocr==1.7.0
+
+# Explainable AI
+shap==0.41.0
+lime==0.1.1.37
+eli5==0.13.0
+
+# Natural Language Processing
+nltk==3.8.1
+spacy==3.6.1
+transformers==4.33.2
+
+# Statistical Analysis
+statsmodels==0.14.0
+seaborn==0.12.2
+matplotlib==3.7.2
+plotly==5.15.0
+
+# API and Web Framework
+fastapi==0.101.1
+uvicorn==0.23.2
+pydantic==2.3.0
+
+# Data Processing
+joblib==1.3.2
+pickle5==0.0.12
+h5py==3.9.0
+
+# Utilities
+python-multipart==0.0.6
+python-dotenv==1.0.0
+requests==2.31.0
+aiofiles==23.2.1
+
+# Development and Testing
+pytest==7.4.0
+pytest-asyncio==0.21.1
+black==23.7.0
+flake8==6.0.0
+
+# Monitoring and Logging
+mlflow==2.7.1
+wandb==0.15.12
+prometheus-client==0.17.1
+
+# Database
+sqlalchemy==2.0.20
+psycopg2-binary==2.9.7
+redis==4.6.0
